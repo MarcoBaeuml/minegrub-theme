@@ -1,0 +1,72 @@
+# Minegrub · GalaxyBook Edition
+# Layout für 16:10. GRUB liest das Menü und die Untermenüs beim Start.
+title-text: ""
+desktop-color: "#16182e"
+desktop-image: "background.jpg"
+desktop-image-scale-method: "crop"
+terminal-border: "20"
+terminal-left: "10%"
+terminal-top: "10%"
+terminal-width: "80%"
+terminal-height: "80%"
+
++ image {
+    left = 25%
+    top = 10%
+    width = 50%
+    height = 16%
+    file = "logo.png"
+}
+
+# Originale Minegrub-Kacheln mit 17 px oben und 9 px unten.
+# Die Höhe bestimmt die Anzahl sichtbarer Zeilen. GRUB scrollt bei Bedarf.
++ boot_menu {
+    left = 24%
+    top = 35%
+    width = 52%
+    height = 54%
+    item_font = "Alpine Regular 35"
+    selected_item_font = "Alpine Regular 35"
+    item_color = "#f6f4ff"
+    selected_item_color = "#fff2ad"
+    item_height = 70
+    item_padding = 0
+    item_spacing = 48
+    icon_width = 0
+    icon_height = 0
+    item_icon_space = 36
+    item_pixmap_style = "item_*.png"
+    selected_item_pixmap_style = "selected_item_*.png"
+    scrollbar = false
+}
+
+# Der Fußbereich bleibt unabhängig von der Anzahl der Einträge.
++ image {
+    left = 0
+    top = 100%-74
+    width = 100%
+    height = 74
+    file = "footer.png"
+}
+
++ label {
+    left = 3%
+    top = 100%-53
+    width = 65%
+    height = 44
+    text = "↑ ↓  Auswahl     Enter  Öffnen     Esc  Zurück"
+    color = "#f6f4ff"
+    font = "Alpine Regular 21"
+}
+
++ label {
+    id = "__timeout__"
+    left = 68%
+    top = 100%-53
+    width = 29%
+    height = 44
+    text = "Start in %d s"
+    align = "right"
+    color = "#fff2ad"
+    font = "Alpine Regular 21"
+}
