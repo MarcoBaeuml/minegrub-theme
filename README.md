@@ -1,23 +1,3 @@
-# Minegrub · GalaxyBook Edition
-
-**[Anleitung, Vorschau und Installation](galaxybook/README.md)**
-
-![GalaxyBook auf Arch Linux](galaxybook/docs/menu.jpg)
-
-Diese Variante für Arch Linux mit GRUB und grub-btrfs liegt komplett in [galaxybook/](galaxybook/). Das Hauptmenü und die Snapshot-Liste stammen aus der lokalen GRUB-Konfiguration. Die Abbildung zeigt ein Layoutbeispiel.
-
-```bash
-git clone --branch galaxybook --single-branch --depth 1 https://github.com/MarcoBaeuml/minegrub-theme.git minegrub-galaxybook
-cd minegrub-galaxybook/galaxybook
-python3 preview.py
-```
-
-Die Vorschau benötigt QEMU und OVMF. Für die Installation der statischen Edition reicht der Ordner `galaxybook/` mit den dort beschriebenen Arch-Voraussetzungen. Das Installationsskript im Stammverzeichnis gehört zur ursprünglichen Fassung.
-
----
-
-## Original Minegrub
-
 **The Minecraft Grub Theme Trio:**
 
 | *> Minecraft Main Menu <* | [Minecraft World Selection Menu](https://github.com/Lxtharia/minegrub-world-sel-theme) | [Using both themes together](https://github.com/Lxtharia/double-minegrub-menu) |
