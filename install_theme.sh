@@ -32,7 +32,7 @@ if [[ $action == install ]]; then
     if grep -Eq '^# (BEGIN|END) minegrub|^[[:space:]]*(export +)?GRUB_TERMINAL(_OUTPUT)?=.*(serial|ofconsole)' "$defaults"; then
         die "Check existing Minegrub or console settings in $defaults."
     fi
-    files=( "$src"/{theme.txt,background.png,logo.png,static_bar.png,Minecraft30.pf2,Monocraft22.pf2}
+    files=( "$src"/{theme.txt,background.png,logo.png,shortcut.png,globe.png,accessibility.png,Minecraft30.pf2,Monocraft22.pf2}
             "$src"/{item,selected_item}_{nw,n,ne,w,c,e,sw,s,se}.png
             "$src"/term_{nw,n,ne,w,e,sw,s,se}.png )
     for f in "${files[@]}"; do

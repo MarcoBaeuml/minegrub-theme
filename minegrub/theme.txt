@@ -48,16 +48,82 @@ terminal-font: "Monocraft Regular 22"
 	scrollbar = false
 }
 
+# Same 80 px height and 30 px font as the menu. GRUB draws the first layer last.
 
++ label {
+	left = 35%-110
+	top = 41%+451
+	width = 15%+98
+	height = 30
+	text = "E for Options"
+	align = "center"
+	font = "Minecraft Regular 30"
+	color = "white"
+}
+
++ label {
+	left = 35%-107
+	top = 41%+454
+	width = 15%+98
+	height = 30
+	text = "E for Options"
+	align = "center"
+	font = "Minecraft Regular 30"
+	color = "#383838"
+}
 
 + image {
-	# The middle 600 of 744 pixels align with the menu (1080 px at 2880).
-	# Leave both icons outside the four-row viewport.
-	left = 31%-122
+	left = 35%-108
 	top = 41%+424
-	width = 38%+245
-	height = 5%+18
-	file = "static_bar.png"
+	width = 15%+98
+	height = 80
+	file = "shortcut.png"
+}
+
++ label {
+	left = 50%+8
+	top = 41%+451
+	width = 15%+98
+	height = 30
+	text = "C for Console"
+	align = "center"
+	font = "Minecraft Regular 30"
+	color = "white"
+}
+
++ label {
+	left = 50%+11
+	top = 41%+454
+	width = 15%+98
+	height = 30
+	text = "C for Console"
+	align = "center"
+	font = "Minecraft Regular 30"
+	color = "#383838"
+}
+
++ image {
+	left = 50%+10
+	top = 41%+424
+	width = 15%+98
+	height = 80
+	file = "shortcut.png"
+}
+
++ image {
+	left = 35%-208
+	top = 41%+424
+	width = 80
+	height = 80
+	file = "globe.png"
+}
+
++ image {
+	left = 65%+128
+	top = 41%+424
+	width = 80
+	height = 80
+	file = "accessibility.png"
 }
 
 + image {
