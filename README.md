@@ -1,6 +1,12 @@
 # Minegrub für Arch Linux
 
-Die statische Variante von [Minegrub](https://github.com/Lxtharia/minegrub-theme) verwendet den ursprünglichen Hintergrund, das Logo, die Schaltflächen und die Schriften. Das Menü zeigt bis zu fünf Zeilen und scrollt mit der Auswahl. Die breiteren Schaltflächen lassen mehr Platz für Timeshift-Titel. Sehr lange Namen können weiterhin abgeschnitten werden.
+Die statische Variante von [Minegrub](https://github.com/Lxtharia/minegrub-theme) verwendet den ursprünglichen Hintergrund, das Logo, die Schaltflächen und die Schriften. Das Menü zeigt bis zu fünf Zeilen und scrollt mit der Auswahl. Logo und Tastenleiste skalieren mit der Bildschirmgröße. Die Abstände sind auf 2880×1800 und 1920×1200 ausgelegt.
+
+## Timeshift
+
+GRUB zeichnet einen Titel pro Zeile. Wenn das Snapshot-Menü eingebunden ist und `/etc/default/grub-btrfs/config` existiert, ergänzt das Skript dort die Einstellung `GRUB_BTRFS_TITLE_FORMAT=("date" "description")`. Damit zeigt grub-btrfs Datum, Uhrzeit und den Timeshift-Kommentar an. Der lange Pfad und die Typ-Spalte entfallen in der Anzeige. Die Bootpfade bleiben erhalten. Ohne Kommentar kann `N/A` erscheinen. Sehr lange Kommentare können abgeschnitten werden.
+
+Beim Entfernen löscht das Skript seinen markierten Eintrag wieder. Die vorherigen Einstellungen bleiben in der Datei erhalten.
 
 ## Installation
 

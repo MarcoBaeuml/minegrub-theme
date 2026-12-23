@@ -16,33 +16,33 @@ terminal-font: "Monocraft Regular 22"
 # Both lists scroll together. Subtract the 17 px top and 9 px bottom
 # of the original buttons from the text layer and offset the shadow by 3 px.
 + boot_menu {
-	left = 35%-157
-	top = 40%+14
-	width = 30%+308
-	height = 334
+	left = 35%-105
+	top = 41%+14
+	width = 30%+204
+	height = 464
 
 	item_font = "Minecraft Regular 30"
 	item_color = "#ffffff"
 	selected_item_color = "#ffffa0"
-	item_height = 34
+	item_height = 54
 	item_padding = 0
-	item_spacing = 38
+	item_spacing = 46
 	scrollbar = false
 }
 
 
 + boot_menu {
-	left = 35%-160
-	top = 40%
-	width = 30%+320
-	height = 360
+	left = 35%-108
+	top = 41%
+	width = 30%+216
+	height = 490
 
 	item_font = "Minecraft Regular 30"
 	item_color = "#383838"
 	selected_item_color = "#3f3f28"
-	item_height = 34
+	item_height = 54
 	item_padding = 0
-	item_spacing = 38
+	item_spacing = 46
 	item_pixmap_style = "item_*.png"
 	selected_item_pixmap_style = "selected_item_*.png"
 	scrollbar = false
@@ -52,16 +52,20 @@ terminal-font: "Monocraft Regular 22"
 
 + image {
 	# Fixed viewport, not a count of the actual entries. Longer lists scroll.
-	left = 50%-372
-	top = 40%+386
+	left = 31%-8
+	top = 41%+524
+	width = 38%+16
+	height = 5%
 	file = "static_bar.png"
 }
 
 + image {
 	# width of the logo image is 1200, but the center of the logo is at x=400
-	left = 50%-400
-	top = 40%-350
-	file = "logo.png"	
+	left = 29%
+	top = 0
+	width = 63%
+	height = 42%
+	file = "logo.png"
 }
 
 # TEXT 

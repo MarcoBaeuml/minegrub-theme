@@ -14,6 +14,10 @@ boot=/boot/grub
 theme=$boot/themes/minegrub
 cfg=$boot/grub.cfg
 snap=$boot/grub-btrfs.cfg
+titles=/etc/default/grub-btrfs/config
+title_mark='# Minegrub: compact snapshot titles'
+title_format='GRUB_BTRFS_TITLE_FORMAT=("date" "description")'
+if [[ -L $titles ]]; then die "Check symlink: $titles"; fi
 for f in "$defaults" "$cfg"; do
     [[ -s $f && -f $f && ! -L $f ]] || die "Check $f first."
 done
@@ -40,6 +44,7 @@ backup=$(mktemp -d /root/minegrub.XXXXXXXX)
 echo "Backup: $backup"
 cp -a -- "$defaults" "$cfg" "$backup/"
 if [[ -f $snap ]]; then cp -- "$snap" "$backup/"; fi
+if [[ -f $titles ]]; then cp -a -- "$titles" "$backup/config"; fi
 next=$(mktemp "$boot/.minegrub.XXXXXXXX")
 created=no
 cleanup() {
@@ -47,6 +52,7 @@ cleanup() {
         set +e
         echo "Cancelled. Restoring settings from $backup" >&2
         cp -a -- "$backup/grub" "$defaults"
+        if [[ -f $backup/config ]]; then cp -a -- "$backup/config" "$titles"; fi
         if [[ -f $backup/grub-btrfs.cfg ]]; then cp -- "$backup/grub-btrfs.cfg" "$snap"; fi
         if [[ $created == yes ]]; then mv -- "$theme" "$backup/unused-theme"; fi
         rm -f -- "$next" "$next.new"
@@ -78,6 +84,19 @@ else
          END {if (skip) exit 1}' "$backup/grub" > "$defaults"
 fi
 
+# Use grub-btrfs' own generator option. Keep the underlying paths unchanged.
+if [[ -f $backup/config ]]; then
+    if [[ $action == install ]] && grep -qF grub-btrfs.cfg "$cfg"; then
+        if grep -Fxq "$title_mark" "$titles"; then die "Existing snapshot override."; fi
+        if [[ -n $(tail -c 1 "$titles") ]]; then echo >> "$titles"; fi
+        printf '%s\n' "$title_mark" "$title_format" >> "$titles"
+    elif [[ $action == remove ]] && grep -Fxq "$title_mark" "$backup/config"; then
+        awk -v mark="$title_mark" -v fmt="$title_format" '
+            $0 == mark { if ((getline) != 1 || $0 != fmt) exit 1; next }
+            {print}
+        ' "$backup/config" > "$titles" || die "Snapshot override was edited. Check $titles."
+    fi
+fi
 grub-mkconfig -o "$next"
 grub-script-check "$next"
 grep -Eq '^[[:space:]]*menuentry .*Arch Linux' "$next" || die "Arch menu entry missing."
