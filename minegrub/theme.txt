@@ -19,7 +19,7 @@ terminal-font: "Monocraft Regular 22"
 	left = 35%-105
 	top = 41%+14
 	width = 30%+204
-	height = 464
+	height = 364
 
 	item_font = "Minecraft Regular 30"
 	item_color = "#ffffff"
@@ -35,7 +35,7 @@ terminal-font: "Monocraft Regular 22"
 	left = 35%-108
 	top = 41%
 	width = 30%+216
-	height = 490
+	height = 390
 
 	item_font = "Minecraft Regular 30"
 	item_color = "#383838"
@@ -51,11 +51,12 @@ terminal-font: "Monocraft Regular 22"
 
 
 + image {
-	# Fixed viewport, not a count of the actual entries. Longer lists scroll.
-	left = 31%-8
-	top = 41%+524
-	width = 38%+16
-	height = 5%
+	# The middle 600 of 744 pixels align with the menu (1080 px at 2880).
+	# Leave both icons outside the four-row viewport.
+	left = 31%-122
+	top = 41%+424
+	width = 38%+245
+	height = 5%+18
 	file = "static_bar.png"
 }
 

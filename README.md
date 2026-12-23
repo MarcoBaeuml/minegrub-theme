@@ -1,6 +1,10 @@
 # Minegrub für Arch Linux
 
-Die statische Variante von [Minegrub](https://github.com/Lxtharia/minegrub-theme) verwendet den ursprünglichen Hintergrund, das Logo, die Schaltflächen und die Schriften. Das Menü zeigt bis zu fünf Zeilen und scrollt mit der Auswahl. Logo und Tastenleiste skalieren mit der Bildschirmgröße. Die Abstände sind auf 2880×1800 und 1920×1200 ausgelegt.
+Die statische Variante von [Minegrub](https://github.com/Lxtharia/minegrub-theme) verwendet den ursprünglichen Hintergrund, das Logo, die Schaltflächen und die Schriften. Das Menü zeigt bis zu vier Zeilen und scrollt mit der Auswahl. Logo und Tastenleiste skalieren mit der Bildschirmgröße. Die Abstände sind auf 2880×1800 und 1920×1200 ausgelegt.
+
+Die beiden mittleren Felder der unteren Leiste schließen mit den Menütasten ab. Die Symbole außen sind Dekoration. Mit **E** bearbeitest du den gewählten Starteintrag einmalig, mit **C** öffnest du die GRUB-Konsole. **Esc** führt zurück.
+
+Der Installer blendet die automatisch erzeugten EFI-BootNext-Einträge mit `GRUB_DISABLE_BOOTNEXT=true` aus. Die UEFI-Bootreihenfolge bleibt erhalten. Das Untermenü für weitere Kernel und der Zugang zu den Firmware-Einstellungen bleiben verfügbar, wenn GRUB sie erzeugt.
 
 ## Timeshift
 

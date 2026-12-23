@@ -73,6 +73,7 @@ if [ "\${GRUB_TERMINAL:-}" = console ]; then unset GRUB_TERMINAL; fi
 GRUB_TERMINAL_OUTPUT=gfxterm
 GRUB_THEME="$theme/theme.txt"
 GRUB_GFXMODE="2880x1800,1920x1200,auto"
+GRUB_DISABLE_BOOTNEXT=true
 GRUB_TIMEOUT_STYLE=menu
 if [ "\${GRUB_TIMEOUT:-0}" = 0 ]; then GRUB_TIMEOUT=5; fi
 # END minegrub
