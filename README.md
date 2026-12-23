@@ -1,14 +1,14 @@
 # Minegrub für Arch Linux
 
-Die statische Variante von [Minegrub](https://github.com/Lxtharia/minegrub-theme) verwendet den ursprünglichen Hintergrund, das Logo, die Schaltflächen und die Schriften. Das Menü zeigt bis zu vier Zeilen und scrollt mit der Auswahl. Das Logo und die Breite der Tastenleiste passen sich an die Bildschirmgröße an. Die Abstände sind auf 2880×1800 und 1920×1200 ausgelegt.
+Die statische Variante von [Minegrub](https://github.com/Lxtharia/minegrub-theme) verwendet den ursprünglichen Hintergrund, das Logo, die Schaltflächen und die Schriften. Das Menü zeigt bis zu vier Zeilen und scrollt mit der Auswahl. Das Logo skaliert mit der Bildschirmgröße. Das Menü ist in beiden Zielauflösungen 1080 Pixel breit. Die Abstände sind auf 2880×1800 und 1920×1200 ausgelegt.
 
-Die beiden mittleren Felder der unteren Leiste schließen mit den Menütasten ab. Alle Tasten sind 80 Pixel hoch und verwenden dieselbe Schriftgröße. Die Symbole außen sind Dekoration. Mit **E** bearbeitest du den gewählten Starteintrag einmalig, mit **C** öffnest du die GRUB-Konsole. **Esc** führt zurück.
+Die beiden mittleren Felder der unteren Leiste schließen mit den Menütasten ab. Alle Tasten sind 80 Pixel hoch. Die Originalschrift ist für 40 Pixel auf einem 4-Pixel-Raster neu gesetzt. Der Schatten ist um 4 Pixel versetzt. Die Symbole außen sind Dekoration. Mit **E** bearbeitest du den gewählten Starteintrag einmalig, mit **C** öffnest du die GRUB-Konsole. **Esc** führt zurück.
 
 Der Installer blendet die automatisch erzeugten EFI-BootNext-Einträge mit `GRUB_DISABLE_BOOTNEXT=true` aus. Die UEFI-Bootreihenfolge bleibt erhalten. Das Untermenü für weitere Kernel und der Zugang zu den Firmware-Einstellungen bleiben verfügbar, wenn GRUB sie erzeugt.
 
 ## Timeshift
 
-GRUB zeichnet einen Titel pro Zeile. Wenn das Snapshot-Menü eingebunden ist und `/etc/default/grub-btrfs/config` existiert, ergänzt das Skript dort die Einstellung `GRUB_BTRFS_TITLE_FORMAT=("date" "description")`. Damit zeigt grub-btrfs Datum, Uhrzeit und den Timeshift-Kommentar an. Der lange Pfad und die Typ-Spalte entfallen in der Anzeige. Die Bootpfade bleiben erhalten. Ohne Kommentar kann `N/A` erscheinen. Sehr lange Kommentare können abgeschnitten werden.
+GRUB zeichnet einen Titel pro Zeile. Wenn das Snapshot-Menü eingebunden ist und `/etc/default/grub-btrfs/config` existiert, ergänzt das Skript dort die Einstellung `GRUB_BTRFS_TITLE_FORMAT=("date" "description")`. Damit zeigt grub-btrfs Datum, Uhrzeit und den Timeshift-Kommentar an. Der lange Pfad und die Typ-Spalte entfallen in der Anzeige. Die Bootpfade bleiben erhalten. Ohne Kommentar kann `N/A` erscheinen. Sehr lange Kommentare können in der Übersicht rechts abgeschnitten werden. Im Untermenü steht dem Namen die ganze Zeile zur Verfügung.
 
 Im Untermenü steht der Timeshift-Name, bei fehlendem Kommentar das Datum. Die Startoptionen heißen z. B. „Boot with Linux“, „Boot with Linux Zen“ oder „Boot with Linux LTS“. Weitere Varianten wie `linux-hardened` werden aus dem Dateinamen abgeleitet. Fallback-Images sind gekennzeichnet. Unbekannte Dateikombinationen behalten ihre Originaltitel.
 

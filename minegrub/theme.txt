@@ -13,15 +13,16 @@ terminal-height: "80%"
 terminal-box: "term_*.png"
 terminal-font: "Monocraft Regular 22"
 
+# Keep 1080 px at both target resolutions so snapshot names fit.
 # Both lists scroll together. Subtract the 17 px top and 9 px bottom
-# of the original buttons from the text layer and offset the shadow by 3 px.
+# of the original buttons from the text layer and offset the shadow by 4 px.
 + boot_menu {
-	left = 35%-105
-	top = 41%+14
-	width = 30%+204
+	left = 50%-538
+	top = 41%+13
+	width = 1068
 	height = 364
 
-	item_font = "Minecraft Regular 30"
+	item_font = "Minecraft Regular 40"
 	item_color = "#ffffff"
 	selected_item_color = "#ffffa0"
 	item_height = 54
@@ -32,12 +33,12 @@ terminal-font: "Monocraft Regular 22"
 
 
 + boot_menu {
-	left = 35%-108
+	left = 50%-540
 	top = 41%
-	width = 30%+216
+	width = 1080
 	height = 390
 
-	item_font = "Minecraft Regular 30"
+	item_font = "Minecraft Regular 40"
 	item_color = "#383838"
 	selected_item_color = "#3f3f28"
 	item_height = 54
@@ -48,70 +49,70 @@ terminal-font: "Monocraft Regular 22"
 	scrollbar = false
 }
 
-# Same 80 px height and 30 px font as the menu. GRUB draws the first layer last.
+# Same 80 px height and 40 px font as the menu. GRUB draws the first layer last.
 
 + label {
-	left = 35%-110
-	top = 41%+451
-	width = 15%+98
-	height = 30
+	left = 50%-542
+	top = 41%+446
+	width = 530
+	height = 36
 	text = "E for Options"
 	align = "center"
-	font = "Minecraft Regular 30"
+	font = "Minecraft Regular 40"
 	color = "white"
 }
 
 + label {
-	left = 35%-107
-	top = 41%+454
-	width = 15%+98
-	height = 30
+	left = 50%-538
+	top = 41%+450
+	width = 530
+	height = 36
 	text = "E for Options"
 	align = "center"
-	font = "Minecraft Regular 30"
+	font = "Minecraft Regular 40"
 	color = "#383838"
 }
 
 + image {
-	left = 35%-108
+	left = 50%-540
 	top = 41%+424
-	width = 15%+98
+	width = 530
 	height = 80
 	file = "shortcut.png"
 }
 
 + label {
 	left = 50%+8
-	top = 41%+451
-	width = 15%+98
-	height = 30
+	top = 41%+446
+	width = 530
+	height = 36
 	text = "C for Console"
 	align = "center"
-	font = "Minecraft Regular 30"
+	font = "Minecraft Regular 40"
 	color = "white"
 }
 
 + label {
-	left = 50%+11
-	top = 41%+454
-	width = 15%+98
-	height = 30
+	left = 50%+12
+	top = 41%+450
+	width = 530
+	height = 36
 	text = "C for Console"
 	align = "center"
-	font = "Minecraft Regular 30"
+	font = "Minecraft Regular 40"
 	color = "#383838"
 }
 
 + image {
 	left = 50%+10
 	top = 41%+424
-	width = 15%+98
+	width = 530
 	height = 80
 	file = "shortcut.png"
 }
 
 + image {
-	left = 35%-208
+	left = 50%-640
 	top = 41%+424
 	width = 80
 	height = 80
@@ -119,7 +120,7 @@ terminal-font: "Monocraft Regular 22"
 }
 
 + image {
-	left = 65%+128
+	left = 50%+560
 	top = 41%+424
 	width = 80
 	height = 80
@@ -137,49 +138,49 @@ terminal-font: "Monocraft Regular 22"
 
 # TEXT 
 + label {	
-	left = 6
-	top = 100%-61
-	height = 54
-	width = 200
+	left = 8
+	top = 100%-84
+	height = 36
+	width = 320
 
 	text = "Minegrub 3.1.0"
-	font = "Minecraft Regular 30"
+	font = "Minecraft Regular 40"
 	color = "white"
 }
 
 # SHADOW 
 + label {
-	left = 9
-	top = 100%-58
-	height = 54
-	width = 200
+	left = 12
+	top = 100%-80
+	height = 36
+	width = 320
 
 	text = "Minegrub 3.1.0"
-	font = "Minecraft Regular 30"
+	font = "Minecraft Regular 40"
 	color = "#3f3f3f"
 }
 
 # TEXT
 + label {	
-	left = 6
-	top = 100%-31
-	height = 54
-	width = 200
+	left = 8
+	top = 100%-44
+	height = 36
+	width = 320
 
 	text = "Arch Linux"
-	font = "Minecraft Regular 30"
+	font = "Minecraft Regular 40"
 	color = "white"
 }
 
 # SHADOW
 + label {
-	left = 9
-	top = 100%-28
-	height = 54
-	width = 200
+	left = 12
+	top = 100%-40
+	height = 36
+	width = 320
 
 	text = "Arch Linux"
-	font = "Minecraft Regular 30"
+	font = "Minecraft Regular 40"
 	color = "#3f3f3f"
 }
 
@@ -188,13 +189,13 @@ terminal-font: "Monocraft Regular 22"
 	id = "__timeout__"
 	
 	left = 50%
-	top = 100%-31
-	height = 24
-	width = 50%-6	
+	top = 100%-44
+	height = 36
+	width = 50%-12	
 	
 	text = "Joining world in %d seconds"
 	align = "right"
-	font = "Minecraft Regular 30"
+	font = "Minecraft Regular 40"
 	color = "white"
 }
 
@@ -202,13 +203,13 @@ terminal-font: "Monocraft Regular 22"
 + label {
 	id = "__timeout__"
 
-	left = 50%+3
-	top = 100%-28
-	height = 24
-	width = 50%-6
+	left = 50%+4
+	top = 100%-40
+	height = 36
+	width = 50%-12
 
 	text = "Joining world in %d seconds"
 	align = "right"
-	font = "Minecraft Regular 30"
+	font = "Minecraft Regular 40"
 	color = "#3f3f3f"
 }

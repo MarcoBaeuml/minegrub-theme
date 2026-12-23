@@ -32,7 +32,7 @@ if [[ $action == install ]]; then
     if grep -Eq '^# (BEGIN|END) minegrub|^[[:space:]]*(export +)?GRUB_TERMINAL(_OUTPUT)?=.*(serial|ofconsole)' "$defaults"; then
         die "Check existing Minegrub or console settings in $defaults."
     fi
-    files=( "$src"/{theme.txt,background.png,logo.png,shortcut.png,globe.png,accessibility.png,Minecraft30.pf2,Monocraft22.pf2}
+    files=( "$src"/{theme.txt,background.png,logo.png,shortcut.png,globe.png,accessibility.png,Minecraft40.pf2,Monocraft22.pf2}
             "$src"/{item,selected_item}_{nw,n,ne,w,c,e,sw,s,se}.png
             "$src"/term_{nw,n,ne,w,e,sw,s,se}.png )
     for f in "${files[@]}"; do
@@ -121,7 +121,7 @@ if grep -qF grub-btrfs.cfg "$cfg"; then
 fi
 if [[ $action == install ]]; then
     grep -Eq 'set theme=.*themes/minegrub/theme[.]txt' "$next" || die "Theme missing."
-    grep -qF 'Minecraft30.pf2' "$next" || die "Minegrub font missing."
+    grep -qF 'Minecraft40.pf2' "$next" || die "Minegrub font missing."
     grep -qF 'set gfxmode=2880x1800,1920x1200,auto' "$next" || die "Check GRUB_GFXMODE."
 elif grep -Eq 'set theme=.*themes/minegrub/theme[.]txt' "$next"; then
     die "Another setting still points to this theme."
