@@ -10,7 +10,13 @@ Der Installer blendet die automatisch erzeugten EFI-BootNext-Einträge mit `GRUB
 
 GRUB zeichnet einen Titel pro Zeile. Wenn das Snapshot-Menü eingebunden ist und `/etc/default/grub-btrfs/config` existiert, ergänzt das Skript dort die Einstellung `GRUB_BTRFS_TITLE_FORMAT=("date" "description")`. Damit zeigt grub-btrfs Datum, Uhrzeit und den Timeshift-Kommentar an. Der lange Pfad und die Typ-Spalte entfallen in der Anzeige. Die Bootpfade bleiben erhalten. Ohne Kommentar kann `N/A` erscheinen. Sehr lange Kommentare können abgeschnitten werden.
 
-Beim Entfernen löscht das Skript seinen markierten Eintrag wieder. Die vorherigen Einstellungen bleiben in der Datei erhalten.
+Im Untermenü steht der Timeshift-Name, bei fehlendem Kommentar das Datum. Die Startoptionen heißen z. B. „Boot with Linux“, „Boot with Linux Zen“ oder „Boot with Linux LTS“. Weitere Varianten wie `linux-hardened` werden aus dem Dateinamen abgeleitet. Fallback-Images sind gekennzeichnet. Unbekannte Dateikombinationen behalten ihre Originaltitel.
+
+Für diese Beschriftungen installiert das Skript `snapshot-check.sh` als `/usr/local/lib/minegrub-snapshot-check`. Es nutzt `GRUB_BTRFS_SCRIPT_CHECK` von grub-btrfs unter Arch. Der Helfer prüft die erzeugte Datei vor und nach der Titeländerung mit `grub-script-check`. Bei einem Syntaxfehler der geänderten Version bleibt das geprüfte Original erhalten. Das Skript verändert keine Kernel- oder Snapshot-Pfade. Ein selbst konfiguriertes Prüfprogramm wird nicht überschrieben.
+
+Nach Installation eines weiteren Kernels einmal `sudo grub-mkconfig -o /boot/grub/grub.cfg` ausführen. Die Umbenennung greift bei jeder Neuerzeugung des Snapshot-Menüs, auch über grub-btrfsd. Welche Kernel verfügbar sind, hängt von den erkannten Dateien im jeweiligen Snapshot bzw. auf einer separaten Boot-Partition ab.
+
+Beim Entfernen nimmt das Skript seine Einstellungen zurück und archiviert den Helfer zusammen mit dem Theme. Vorhandene Einstellungen bleiben erhalten.
 
 ## Installation
 

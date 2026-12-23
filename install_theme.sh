@@ -17,6 +17,9 @@ snap=$boot/grub-btrfs.cfg
 titles=/etc/default/grub-btrfs/config
 title_mark='# Minegrub: compact snapshot titles'
 title_format='GRUB_BTRFS_TITLE_FORMAT=("date" "description")'
+checker=/usr/local/lib/minegrub-snapshot-check
+# Arch grub-btrfs prepends GRUB's /usr/bin/ to the checker name.
+check_setting='GRUB_BTRFS_SCRIPT_CHECK=../local/lib/minegrub-snapshot-check'
 if [[ -L $titles ]]; then die "Check symlink: $titles"; fi
 for f in "$defaults" "$cfg"; do
     [[ -s $f && -f $f && ! -L $f ]] || die "Check $f first."
@@ -47,6 +50,8 @@ if [[ -f $snap ]]; then cp -- "$snap" "$backup/"; fi
 if [[ -f $titles ]]; then cp -a -- "$titles" "$backup/config"; fi
 next=$(mktemp "$boot/.minegrub.XXXXXXXX")
 created=no
+checker_created=no
+archive_checker=no
 cleanup() {
     if [[ -e $next ]]; then
         set +e
@@ -54,6 +59,7 @@ cleanup() {
         cp -a -- "$backup/grub" "$defaults"
         if [[ -f $backup/config ]]; then cp -a -- "$backup/config" "$titles"; fi
         if [[ -f $backup/grub-btrfs.cfg ]]; then cp -- "$backup/grub-btrfs.cfg" "$snap"; fi
+        if [[ $checker_created == yes ]]; then rm -f -- "$checker"; fi
         if [[ $created == yes ]]; then mv -- "$theme" "$backup/unused-theme"; fi
         rm -f -- "$next" "$next.new"
     fi
@@ -89,12 +95,20 @@ fi
 if [[ -f $backup/config ]]; then
     if [[ $action == install ]] && grep -qF grub-btrfs.cfg "$cfg"; then
         if grep -Fxq "$title_mark" "$titles"; then die "Existing snapshot override."; fi
+        if grep -Eq '^[[:space:]]*(export +)?GRUB_BTRFS_SCRIPT_CHECK=' "$titles" "$defaults"; then
+            die "Custom grub-btrfs checker already configured."
+        fi
+        [[ ! -e $checker && ! -L $checker ]] || die "Already exists: $checker"
+        [[ -s $src/../snapshot-check.sh && ! -L $src/../snapshot-check.sh ]] || die "Missing snapshot-check.sh"
+        install -D -m 755 -- "$src/../snapshot-check.sh" "$checker"
+        checker_created=yes
         if [[ -n $(tail -c 1 "$titles") ]]; then echo >> "$titles"; fi
-        printf '%s\n' "$title_mark" "$title_format" >> "$titles"
+        printf '%s\n' "$title_mark" "$title_format" "$check_setting" >> "$titles"
     elif [[ $action == remove ]] && grep -Fxq "$title_mark" "$backup/config"; then
-        awk -v mark="$title_mark" -v fmt="$title_format" '
+        if grep -Fxq "$check_setting" "$backup/config"; then archive_checker=yes; fi
+        awk -v mark="$title_mark" -v fmt="$title_format" -v check="$check_setting" '
             $0 == mark { if ((getline) != 1 || $0 != fmt) exit 1; next }
-            {print}
+            $0 != check {print}
         ' "$backup/config" > "$titles" || die "Snapshot override was edited. Check $titles."
     fi
 fi
@@ -113,5 +127,8 @@ elif grep -Eq 'set theme=.*themes/minegrub/theme[.]txt' "$next"; then
     die "Another setting still points to this theme."
 fi
 mv -f -- "$next" "$cfg"
-if [[ $action == remove ]]; then mv -- "$theme" "$backup/theme"; fi
+if [[ $action == remove ]]; then
+    mv -- "$theme" "$backup/theme"
+    if [[ $archive_checker == yes && -f $checker ]]; then mv -- "$checker" "$backup/"; fi
+fi
 echo "GRUB configuration updated."
