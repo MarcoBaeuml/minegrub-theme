@@ -1,129 +1,97 @@
-#!/bin/bash
-
-# requires to be run as root, unless the user has access to the theme folder
-if [[ `id -u` -ne 0 ]] ; then
-	echo "Must be run as root!"
-	exit
-fi 
-
-# Options: -y/--yes answers every prompt with its default (copy the theme, nothing else)
-#          --service installs the init service, --patch patches 00_header for GRUB_BACKGROUND
-YES=false; FORCE_SERVICE=false; FORCE_BG=false
-for arg in "$@"; do
-    case "$arg" in
-        -y|--yes) YES=true ;;
-        --service) FORCE_SERVICE=true ;;
-        --patch-background) FORCE_BG=true ;;
-        *) echo "Usage: $0 [-y|--yes] [--service] [--patch]"; exit 1 ;;
-    esac
+#!/usr/bin/env bash
+# Arch Linux with GRUB. No service or GRUB generator patches.
+set -euo pipefail
+umask 077
+die() { echo "$*" >&2; exit 1; }
+case ${1:-} in
+    install|remove) action=$1 ;;
+    *) die "Usage: sudo bash $0 install|remove" ;;
+esac
+(( EUID == 0 )) || die "Run with sudo."
+src=$(cd -- "$(dirname -- "$0")" && pwd -P)/minegrub
+defaults=/etc/default/grub
+boot=/boot/grub
+theme=$boot/themes/minegrub
+cfg=$boot/grub.cfg
+snap=$boot/grub-btrfs.cfg
+for f in "$defaults" "$cfg"; do
+    [[ -s $f && -f $f && ! -L $f ]] || die "Check $f first."
 done
+command -v grub-mkconfig >/dev/null
+command -v grub-script-check >/dev/null
 
-# ask "<prompt>" <default y|n> [force]; returns 0 for yes
-ask () {
-    [[ "$3" == true ]] && return 0
-    if [[ "$YES" == true ]]; then [[ "$2" == y ]]; return; fi
-    read -p "$1" -e answer
-    [[ -z "$answer" ]] && answer="$2"
-    [[ "$answer" =~ y|Y ]]
-}
-
-# this should be the directory of the clones repo
-SCRIPT_DIR="$( cd -- "$(dirname "$0")" >/dev/null 2>&1 ; pwd -P )"
-# I accidentally deleted the above line once and it copied / into the theme folder, so lets prevent this
-if [[ -z $SCRIPT_DIR ]] ; then echo "Something didn't work, exiting"; exit; fi
-
-# check if the grub folder is called grub/ or grub2/
-if [ -d /boot/grub ]    ; then
-	grub_path="/boot/grub"
-elif [ -d /boot/grub2 ] ; then
-	grub_path="/boot/grub2"
-else 
-	echo "Can't find a /boot/grub or /boot/grub2 folder. Exiting."
-	exit 
-fi
-theme_path="$grub_path/themes/minegrub"
-
-## Prompts
-
-# Choosing a background, comment this out if it's annoying
-if ask "[?] Do you want to choose a specific background? [y/N] " n; then
-    echo "[INFO] Choosing a background from ./background_options/"
-    "$SCRIPT_DIR/choose_background.sh"
+if [[ $action == install ]]; then
+    [[ ! -e $theme && ! -L $theme ]] || die "Already exists: $theme"
+    if grep -Eq '^# (BEGIN|END) minegrub|^[[:space:]]*(export +)?GRUB_TERMINAL(_OUTPUT)?=.*(serial|ofconsole)' "$defaults"; then
+        die "Check existing Minegrub or console settings in $defaults."
+    fi
+    files=( "$src"/{theme.txt,background.png,logo.png,static_bar.png,Minecraft30.pf2,Monocraft22.pf2}
+            "$src"/{item,selected_item}_{nw,n,ne,w,c,e,sw,s,se}.png
+            "$src"/term_{nw,n,ne,w,e,sw,s,se}.png )
+    for f in "${files[@]}"; do
+        [[ -s $f && -f $f && ! -L $f ]] || die "Missing or invalid asset: $f"
+    done
 else
-    echo "[INFO] [Skipping] Choosing a background"
+    [[ -d $theme && ! -L $theme ]] || die "No Minegrub directory."
+    [[ $(grep -c '^# BEGIN minegrub$' "$defaults") == 1 && $(grep -c '^# END minegrub$' "$defaults") == 1 ]] || die "Missing or ambiguous Minegrub block."
 fi
 
-echo
-if ask "[?] Copy/Update the theme to '$theme_path'? [Y/n] " y; then
-    echo "[INFO] => Copying the theme files to boot partition:"
-    # copy recursive, update, verbose
-    cd "$SCRIPT_DIR" && mkdir -p "$grub_path/themes/minegrub" && cp -ruv ./minegrub "$grub_path/themes/" | awk '$0 !~ /skipped/ { print "\t"$0 }'
-    cp -r "$SCRIPT_DIR/button_options" "$theme_path/"
-else
-    echo "[INFO] [Skipping] Copying the theme files to boot partition"
-fi
-
-set_initsys () {
-    if [[ "$INIT_SYS" = null ]]; then 
-        INIT_SYS="$1"
-    else
-        echo "[ERROR] Multiple init services detected! Changing init system to unknown"
+backup=$(mktemp -d /root/minegrub.XXXXXXXX)
+echo "Backup: $backup"
+cp -a -- "$defaults" "$cfg" "$backup/"
+if [[ -f $snap ]]; then cp -- "$snap" "$backup/"; fi
+next=$(mktemp "$boot/.minegrub.XXXXXXXX")
+created=no
+cleanup() {
+    if [[ -e $next ]]; then
+        set +e
+        echo "Cancelled. Restoring settings from $backup" >&2
+        cp -a -- "$backup/grub" "$defaults"
+        if [[ -f $backup/grub-btrfs.cfg ]]; then cp -- "$backup/grub-btrfs.cfg" "$snap"; fi
+        if [[ $created == yes ]]; then mv -- "$theme" "$backup/unused-theme"; fi
+        rm -f -- "$next" "$next.new"
     fi
 }
+trap cleanup EXIT
+trap 'exit 1' INT TERM HUP
 
-INIT_SYS=null
-if systemctl --version >/dev/null 2>&1 ; then
-    set_initsys systemd
-fi
-if openrc --version >/dev/null 2>&1; then
-    set_initsys openrc
-fi
-
-case "$INIT_SYS" in
-    systemd)
-        echo
-        if ask "[?] Do you want to install a systemd service to automatically update the splash texts and backgrounds after every boot? [y/N] " n $FORCE_SERVICE; then
-            echo -ne "[INFO] Installing systemd service to update splash and package labels on boot\n\t"
-            cp -uv "$SCRIPT_DIR/minegrub-update.service" /etc/systemd/system/
-        else
-            echo "[INFO] [Skipping] Systemd service installation"
-        fi
-    ;;
-    openrc)
-        echo
-        if ask "[?] Do you want to install an OpenRC service to automatically update the splash texts and backgrounds after every boot? [y/N] " n $FORCE_SERVICE; then
-            echo -ne "[INFO] Installing openrc service to update splash and package labels on boot\n\t"
-            cp -uv "$SCRIPT_DIR/minegrub-update.openrc" /etc/init.d/minegrub-update
-            rc-update add minegrub-update
-        else
-            echo "[INFO] [Skipping] OpenRC service installation"
-        fi
-    ;;
-    *)
-        echo "[INFO] No supported init found. Only systemd and openrc are supported for now."
-    ;;
-esac
-
-echo
-if ask "[?] Do you want a grub drop-in-config file to be edited so setting GRUB_BACKGROUND will set a background for the grub console? [y/N] " n $FORCE_BG; then
-    echo "[INFO] Editing /etc/grub.d/00_header"
-    # Backing up that file, just in case
-    cp --no-clobber /etc/grub.d/00_header ./00_header.bak
-    # sed'ing that one line
-    sed --in-place -E 's/(.*)elif(.*"x\$GRUB_BACKGROUND" != x ] && [ -f "\$GRUB_BACKGROUND" ].*)/\1fi; if\2/' /etc/grub.d/00_header
+if [[ $action == install ]]; then
+    [[ -d $boot/themes ]] || install -d -m 755 "$boot/themes"
+    mkdir -m 755 "$theme"
+    created=yes
+    install -m 644 -- "${files[@]}" "$theme/"
+    if [[ -n $(tail -c 1 "$defaults") ]]; then echo >> "$defaults"; fi
+    cat >> "$defaults" <<EOF
+# BEGIN minegrub
+if [ "\${GRUB_TERMINAL:-}" = console ]; then unset GRUB_TERMINAL; fi
+GRUB_TERMINAL_OUTPUT=gfxterm
+GRUB_THEME="$theme/theme.txt"
+GRUB_GFXMODE="2880x1800,1920x1200,auto"
+GRUB_TIMEOUT_STYLE=menu
+if [ "\${GRUB_TIMEOUT:-0}" = 0 ]; then GRUB_TIMEOUT=5; fi
+# END minegrub
+EOF
 else
-    echo "[INFO] [Skipping] Editing grub drop-in-config file"
+    awk '/^# BEGIN minegrub$/ {skip=1}
+         /^# END minegrub$/ {if (!skip) exit 1; skip=0; next}
+         !skip {print}
+         END {if (skip) exit 1}' "$backup/grub" > "$defaults"
 fi
 
-
-echo
-echo "======= Done! ======="
-echo "[YEAH] Make sure to add/change this line in /etc/default/grub :"
-echo
-echo -e "    GRUB_THEME=$theme_path/theme.txt"
-echo
-echo "[YEAH] And optionally this line. This won't have any effect unless you have applied the patch"
-echo
-echo -e "    GRUB_BACKGROUND=$theme_path/dirt.png"
-echo
-
+grub-mkconfig -o "$next"
+grub-script-check "$next"
+grep -Eq '^[[:space:]]*menuentry .*Arch Linux' "$next" || die "Arch menu entry missing."
+if grep -qF grub-btrfs.cfg "$cfg"; then
+    grep -qF grub-btrfs.cfg "$next" && [[ -s $snap ]] || die "Snapshot menu missing."
+    grub-script-check "$snap"
+fi
+if [[ $action == install ]]; then
+    grep -Eq 'set theme=.*themes/minegrub/theme[.]txt' "$next" || die "Theme missing."
+    grep -qF 'Minecraft30.pf2' "$next" || die "Minegrub font missing."
+    grep -qF 'set gfxmode=2880x1800,1920x1200,auto' "$next" || die "Check GRUB_GFXMODE."
+elif grep -Eq 'set theme=.*themes/minegrub/theme[.]txt' "$next"; then
+    die "Another setting still points to this theme."
+fi
+mv -f -- "$next" "$cfg"
+if [[ $action == remove ]]; then mv -- "$theme" "$backup/theme"; fi
+echo "GRUB configuration updated."

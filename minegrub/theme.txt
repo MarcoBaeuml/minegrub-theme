@@ -2,6 +2,7 @@
 
 title-text: ""
 desktop-image: "background.png"
+desktop-image-scale-method: "crop"
 
 # Terminal for Console and Options
 terminal-border: "20"
@@ -12,16 +13,13 @@ terminal-height: "80%"
 terminal-box: "term_*.png"
 terminal-font: "Monocraft Regular 22"
 
-# Text White 
+# Both lists scroll together. Subtract the 17 px top and 9 px bottom
+# of the original buttons from the text layer and offset the shadow by 3 px.
 + boot_menu {
-	# as we don't have any pixmaps here, it gets aligned strangely
-	# top pixmap is 17px in height 
-	# left pixmap is 6px in width 
-	# the text needs to be 3 pixels above and 3 pixels to the left
-	left = 50%-297 
+	left = 35%-157
 	top = 40%+14
-	width = 600
-	height = 500
+	width = 30%+308
+	height = 334
 
 	item_font = "Minecraft Regular 30"
 	item_color = "#ffffff"
@@ -34,10 +32,10 @@ terminal-font: "Monocraft Regular 22"
 
 
 + boot_menu {
-	left = 50%-300
+	left = 35%-160
 	top = 40%
-	width = 600
-	height = 500
+	width = 30%+320
+	height = 360
 
 	item_font = "Minecraft Regular 30"
 	item_color = "#383838"
@@ -53,33 +51,16 @@ terminal-font: "Monocraft Regular 22"
 
 
 + image {
-	# width of the static bottom bar image is 744
+	# Fixed viewport, not a count of the actual entries. Longer lists scroll.
 	left = 50%-372
-
-	# n is amount of boot options (each element is (42 height + 30 spacing) = 72px in height) 
-	# top = 40%+( 72 * N + 26 )
-	#
-	### +170 (for 2 boot options)
-	### +242 (for 3 boot options)
-	### +314 (for 4 boot options)
-	### +386 (for 5 boot options)
-	### +458 (for 6 boot options)
-	### +530 (for 7 boot options)
-	###
-	############### CHANGE VALUE HERE ################
-
-	top = 40%+314
-
-	### Don't leave spaces in between the value
-	##################################################
-
+	top = 40%+386
 	file = "static_bar.png"
 }
 
 + image {
 	# width of the logo image is 1200, but the center of the logo is at x=400
 	left = 50%-400
-	top = 0
+	top = 40%-350
 	file = "logo.png"	
 }
 
@@ -114,7 +95,7 @@ terminal-font: "Monocraft Regular 22"
 	height = 54
 	width = 200
 
-	text = "647 Packages Installed"
+	text = "Arch Linux"
 	font = "Minecraft Regular 30"
 	color = "white"
 }
@@ -126,7 +107,7 @@ terminal-font: "Monocraft Regular 22"
 	height = 54
 	width = 200
 
-	text = "647 Packages Installed"
+	text = "Arch Linux"
 	font = "Minecraft Regular 30"
 	color = "#3f3f3f"
 }
@@ -160,5 +141,3 @@ terminal-font: "Monocraft Regular 22"
 	font = "Minecraft Regular 30"
 	color = "#3f3f3f"
 }
-
-
