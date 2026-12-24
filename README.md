@@ -1,6 +1,6 @@
 # Minegrub für Arch Linux
 
-Die statische Variante von [Minegrub](https://github.com/Lxtharia/minegrub-theme) verwendet den ursprünglichen Hintergrund, das Logo, die Schaltflächen und die Schriften. Das Menü zeigt bis zu vier Zeilen und scrollt mit der Auswahl. Das Logo skaliert mit der Bildschirmgröße. Das Menü ist in beiden Zielauflösungen 1080 Pixel breit. Die Abstände sind auf 2880×1800 und 1920×1200 ausgelegt.
+Die statische Variante von [Minegrub](https://github.com/Lxtharia/minegrub-theme) behält das ursprüngliche Layout und die Pixelschrift bei. Für das dunklere Menü sind die RGB-Werte des Hintergrunds auf 50 %, die der Tasten auf 70 % und die von Logo und Symbolen auf 80 % des Originals gesetzt. Die Schrift ist hellgrau, die Auswahl hellgelb. Die Displayhelligkeit bleibt unverändert. Das Menü zeigt bis zu vier Zeilen und scrollt mit der Auswahl. Das Logo skaliert mit der Bildschirmgröße. Das Menü ist in beiden Zielauflösungen 1080 Pixel breit. Die Abstände sind auf 2880×1800 und 1920×1200 ausgelegt.
 
 Die beiden mittleren Felder der unteren Leiste schließen mit den Menütasten ab. Alle Tasten sind 80 Pixel hoch. Die Originalschrift ist für 40 Pixel auf einem 4-Pixel-Raster neu gesetzt. Der Schatten ist um 4 Pixel versetzt. Die Symbole außen sind Dekoration. Mit **E** bearbeitest du den gewählten Starteintrag einmalig, mit **C** öffnest du die GRUB-Konsole. **Esc** führt zurück.
 

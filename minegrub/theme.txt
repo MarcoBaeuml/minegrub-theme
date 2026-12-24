@@ -23,8 +23,8 @@ terminal-font: "Monocraft Regular 22"
 	height = 364
 
 	item_font = "Minecraft Regular 40"
-	item_color = "#ffffff"
-	selected_item_color = "#ffffa0"
+	item_color = "#e6e6e6"
+	selected_item_color = "#fff59c"
 	item_height = 54
 	item_padding = 0
 	item_spacing = 46
@@ -39,8 +39,8 @@ terminal-font: "Monocraft Regular 22"
 	height = 390
 
 	item_font = "Minecraft Regular 40"
-	item_color = "#383838"
-	selected_item_color = "#3f3f28"
+	item_color = "#272727"
+	selected_item_color = "#2c2c1c"
 	item_height = 54
 	item_padding = 0
 	item_spacing = 46
@@ -59,7 +59,7 @@ terminal-font: "Monocraft Regular 22"
 	text = "E for Options"
 	align = "center"
 	font = "Minecraft Regular 40"
-	color = "white"
+	color = "#e6e6e6"
 }
 
 + label {
@@ -70,7 +70,7 @@ terminal-font: "Monocraft Regular 22"
 	text = "E for Options"
 	align = "center"
 	font = "Minecraft Regular 40"
-	color = "#383838"
+	color = "#272727"
 }
 
 + image {
@@ -89,7 +89,7 @@ terminal-font: "Monocraft Regular 22"
 	text = "C for Console"
 	align = "center"
 	font = "Minecraft Regular 40"
-	color = "white"
+	color = "#e6e6e6"
 }
 
 + label {
@@ -100,7 +100,7 @@ terminal-font: "Monocraft Regular 22"
 	text = "C for Console"
 	align = "center"
 	font = "Minecraft Regular 40"
-	color = "#383838"
+	color = "#272727"
 }
 
 + image {
@@ -145,7 +145,7 @@ terminal-font: "Monocraft Regular 22"
 
 	text = "Minegrub 3.1.0"
 	font = "Minecraft Regular 40"
-	color = "white"
+	color = "#e6e6e6"
 }
 
 # SHADOW 
@@ -157,7 +157,7 @@ terminal-font: "Monocraft Regular 22"
 
 	text = "Minegrub 3.1.0"
 	font = "Minecraft Regular 40"
-	color = "#3f3f3f"
+	color = "#202020"
 }
 
 # TEXT
@@ -169,7 +169,7 @@ terminal-font: "Monocraft Regular 22"
 
 	text = "Arch Linux"
 	font = "Minecraft Regular 40"
-	color = "white"
+	color = "#e6e6e6"
 }
 
 # SHADOW
@@ -181,7 +181,7 @@ terminal-font: "Monocraft Regular 22"
 
 	text = "Arch Linux"
 	font = "Minecraft Regular 40"
-	color = "#3f3f3f"
+	color = "#202020"
 }
 
 # TEXT 
@@ -196,7 +196,7 @@ terminal-font: "Monocraft Regular 22"
 	text = "Joining world in %d seconds"
 	align = "right"
 	font = "Minecraft Regular 40"
-	color = "white"
+	color = "#e6e6e6"
 }
 
 # SHADOW 
@@ -211,5 +211,5 @@ terminal-font: "Monocraft Regular 22"
 	text = "Joining world in %d seconds"
 	align = "right"
 	font = "Minecraft Regular 40"
-	color = "#3f3f3f"
+	color = "#202020"
 }
